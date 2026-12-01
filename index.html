@@ -403,8 +403,16 @@ function spawnOp(){
   const o = OPS[opIdx];
   const s = `2*${o.b} = ?`;
   const tw = text_w(s, 2);
-  op = {b:o.b, r:o.r, y:20, vy:34 + opIdx*3,     /* descente rapide */
+  /* position horizontale aleatoire : parfois a gauche, parfois au centre,
+     parfois a droite (la boite reste toujours entierement a l'ecran) */
+  const x = 60 + Math.floor(Math.random()*(W-120));
+  op = {b:o.b, r:o.r, x, y:20, vy:68 + opIdx*6,   /* descente 2x plus rapide */
         bw:tw+14, bh:26};
+}
+function opX(){
+  /* balancement lateral identique a la video autour de la position de depart */
+  return op.x + 6*Math.sin(animF*0.35 + opIdx*2);
+}
 }
 function opX(){
   /* balancement lateral identique a la video */
@@ -731,12 +739,19 @@ function update(dt){
     shipV += (target*130 - shipV) * Math.min(1, dt*12);
     shipX = Math.max(SHIP_W/2+2, Math.min(W-SHIP_W/2-2, shipX + shipV*dt));
     /* operation qui descend (rapide) */
-    if (op){
+        if (op){
       op.y += op.vy*dt;
       /* collision avec le vaisseau -> explosion + perte d'une vie */
       if (op.y + op.bh/2 >= SHIP_Y+4 && op.y - op.bh/2 <= SHIP_Y+SHIP_H &&
           Math.abs(opX() - shipX) < op.bw/2 + SHIP_W/2 - 10){
         shipHit();
+      }
+      /* passee a cote du vaisseau : elle recommence en haut,
+         meme multiplication, nouvelle position aleatoire */
+      else if (op.y - op.bh/2 > H){
+        spawnOp();
+      }
+    }
       }
     }
     /* lasers */
