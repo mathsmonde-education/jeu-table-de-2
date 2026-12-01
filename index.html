@@ -734,7 +734,7 @@ function update(dt){
     shipV += (target*130 - shipV) * Math.min(1, dt*12);
     shipX = Math.max(SHIP_W/2+2, Math.min(W-SHIP_W/2-2, shipX + shipV*dt));
     /* operation qui descend (rapide) */
-        if (op){
+    if (op){
       op.y += op.vy*dt;
       /* collision avec le vaisseau -> explosion + perte d'une vie */
       if (op.y + op.bh/2 >= SHIP_Y+4 && op.y - op.bh/2 <= SHIP_Y+SHIP_H &&
@@ -745,8 +745,6 @@ function update(dt){
          meme multiplication, nouvelle position aleatoire */
       else if (op.y - op.bh/2 > H){
         spawnOp();
-      }
-    }
       }
     }
     /* lasers */
