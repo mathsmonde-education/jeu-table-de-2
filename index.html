@@ -413,11 +413,6 @@ function opX(){
   /* balancement lateral identique a la video autour de la position de depart */
   return op.x + 6*Math.sin(animF*0.35 + opIdx*2);
 }
-}
-function opX(){
-  /* balancement lateral identique a la video */
-  return 135 + 6*Math.sin(animF*0.35 + opIdx*2);
-}
 
 function shoot(){
   if (state !== "play") return;
