@@ -401,7 +401,7 @@ function fwStart(idx){ return finaleStart + FIREWORKS[idx].f0; }
 
 function spawnOp(){
   const o = OPS[opIdx];
-  const s = `2*${o.b} = ?`;
+  const s = `2*${o.b}`;               /* pas de "= ?", meme taille de typo */
   const tw = text_w(s, 2);
   /* position horizontale aleatoire : parfois a gauche, parfois au centre,
      parfois a droite (la boite reste toujours entierement a l'ecran) */
@@ -562,7 +562,7 @@ function draw_op(){
   px(x0, y0, bw+1, bh+1, DARK);
   ctx.strokeStyle = CYAN; ctx.lineWidth = 1;
   ctx.strokeRect(x0+0.5, y0+0.5, bw, bh);
-  const s = `2*${op.b} = ?`;
+  const s = `2*${op.b}`;              /* pas de "= ?", meme taille de typo */
   draw_text(Math.round(cx - text_w(s,2)/2), y0+6, s, PINK, 2, "rgb(0,0,0)");
 }
 
@@ -788,3 +788,6 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
+
+
